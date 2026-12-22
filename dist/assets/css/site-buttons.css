@@ -1,0 +1,102 @@
+/* Chelsea blue controls, without recoloring photographs or plain text links. */
+:root {
+  --club-control-blue: #034694;
+  --club-control-dark: #082b62;
+  --club-control-light: #1656a7;
+  --club-control-border: #79afea;
+}
+html body :is(button:not(.gallery-open,.nav-chat-button), a.button, input[type="submit"], input[type="reset"], input[type="button"], #om-chat-dialog a.football-more) {
+  color: #fff;
+  background: linear-gradient(155deg, var(--club-control-light), var(--club-control-blue) 58%, var(--club-control-dark));
+  border: 1px solid var(--club-control-border);
+  transition: translate 150ms ease, filter 160ms ease, box-shadow 160ms ease;
+}
+html body button.gallery-open {
+  transition: translate 160ms ease, box-shadow 180ms ease;
+}
+html body :is(button:not(:disabled),a.button:not([aria-disabled="true"]),#om-chat-dialog a.football-more,input[type="submit"]:not(:disabled)):active {
+  translate: 0 1px;
+}
+@media (hover: hover) and (pointer: fine) {
+  html body :is(button:not(:disabled),a.button:not([aria-disabled="true"]),#om-chat-dialog a.football-more,input[type="submit"]:not(:disabled)):hover:not(:active) {
+    translate: 0 -2px;
+    filter: brightness(1.10);
+    box-shadow: 0 4px 12px #03469442;
+  }
+}
+html body :is(button,a.button,#om-chat-dialog a.football-more,input[type="submit"],input[type="reset"],input[type="button"]):focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #1459ab;
+}
+html body :is(button:disabled,input[type="submit"]:disabled,a.button[aria-disabled="true"]) {
+  opacity: .55;
+  translate: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html body :is(button,a.button,#om-chat-dialog a.football-more,input[type="submit"],input[type="reset"],input[type="button"]) {
+    transition: none;
+    translate: none !important;
+  }
+}
+
+
+/* A single light sweep on the featured fixture button, never on touch alone. */
+@keyframes chelsea-fixture-sweep {
+  from { background-position: 100% 50%, center; }
+  to   { background-position: 0% 50%, center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html body #home-match-load {
+    background-image: linear-gradient(115deg, transparent 46%, #ffffff24 50%, transparent 54%),
+      linear-gradient(155deg, var(--club-control-light), var(--club-control-blue) 58%, var(--club-control-dark));
+    background-size: 300% 100%, 100% 100%;
+    background-position: 0% 50%, center;
+    background-repeat: no-repeat;
+  }
+  html body #home-match-load:focus-visible:not(:disabled) {
+    animation: chelsea-fixture-sweep 520ms ease-out 1;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html body #home-match-load:hover:not(:focus-visible,:disabled) {
+    animation: chelsea-fixture-sweep 520ms ease-out 1;
+  }
+}
+
+/* Keep the two match controls comfortably separated as they wrap. */
+#home-match-load { margin-inline-end: .55rem; }
+#home-match-live { margin-inline-end: .15rem; }
+#om-chat-dialog > .football-card .football-card-actions { margin-top: 5px; padding-top: 5px; }
+
+/* Let only the conversation pane scroll; keep long replies readable. */
+#om-chat-dialog .chat-messages { overflow-anchor: none; }
+#om-chat-dialog .chat-messages > * { flex-shrink: 0; }
+#om-chat-dialog :is(.chat-compose,.chat-dialog-header,.chat-tools,.chat-privacy,.chat-footer,.chat-dialog > .football-card) { flex-shrink: 0; }
+#om-chat-dialog .chat-messages > [tabindex="-1"]:focus-visible { outline: 2px solid #034694; outline-offset: 3px; }
+
+/* Quiet category navigation and a small set of visible Bot shortcuts. */
+nav.page-tabs.category-nav {
+  display:flex; flex-wrap:wrap; gap:6px; align-items:center;
+  padding-block:5px; border-bottom:1px solid #4e7fb967;
+}
+.category-tab {
+  display:inline-flex; align-items:center; min-height:40px;
+  padding:7px 12px; border-radius:8px 8px 0 0;
+  color:#a5c4ed; border-bottom:2px solid transparent; text-decoration:none;
+  font-weight:600; font-size:clamp(.76rem,2.7vw,.94rem);
+}
+.category-tab:hover { color:#fff; background:#03469445; }
+.category-tab[aria-current="page"] { background:#034694; color:#fff; border-bottom-color:#83baff; }
+.category-tab:focus-visible { outline:2px solid #91beff; outline-offset:2px; }
+#om-chat-dialog .chat-quick-replies { display:grid; gap:8px; }
+#om-chat-dialog .chat-quick-primary, #om-chat-dialog .chat-quick-group-buttons { display:flex; flex-wrap:wrap; gap:6px; }
+#om-chat-dialog .chat-quick-more { padding:0 9px; border:1px solid #c0d2ec; background:#edf4ff; border-radius:10px; color:#103663; }
+#om-chat-dialog .chat-quick-more summary { cursor:pointer; padding:8px 4px; font-size:12px; font-weight:700; }
+#om-chat-dialog .chat-quick-more summary:focus-visible { outline:2px solid #034694; outline-offset:1px; border-radius:4px; }
+#om-chat-dialog .chat-quick-group { padding:5px 0 9px; }
+#om-chat-dialog .chat-quick-heading { margin:0 0 5px; font-size:11px; }
+html body #om-chat-dialog .chat-quick-group button { background:#fff; color:#034694; border-color:#9bbbe8; min-height:34px; }
+html body #om-chat-dialog .chat-quick-group button:hover { background:#dfebff; color:#082b62; }
+[data-journal-mode="local"] #journal-form :is(input,select,textarea) { box-sizing:border-box; max-width:100%; min-width:0; }
+[data-journal-mode="local"] .journal-panel { min-width:0; }

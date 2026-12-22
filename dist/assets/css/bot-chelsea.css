@@ -73,3 +73,47 @@
 @keyframes chelsea-message { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 600px) { .nav-chat-button { min-width: 140px; } .chat-dialog { height: min(740px, calc(100dvh - 108px)); max-height: calc(100dvh - 108px); } }
 @media (prefers-reduced-motion: reduce) { .nav-chat-button::before, .nav-chat-button::after, .nav-chat-button .robot3d, .robot3d-face i, .chat-bubble { animation: none; } }
+
+/* Chelsea crest-inspired blue, scoped to Bot Chelsea controls. */
+.nav-chat-button, #om-chat-dialog {
+  --crest-blue: #034694;
+  --crest-blue-hover: #06397a;
+  --crest-blue-pressed: #082b62;
+  --crest-line: #2d69b3;
+}
+.nav-chat-button {
+  color: #fff;
+  background: linear-gradient(150deg, #1656a7, var(--crest-blue) 52%, var(--crest-blue-pressed));
+  border-color: #76a6df;
+  box-shadow: 0 4px 0 #062044, 0 8px 22px #03469455, inset 0 1px 0 #ffffff4a;
+}
+.nav-chat-button:hover {
+  background: linear-gradient(150deg, #1e60ae, var(--crest-blue-hover) 58%, var(--crest-blue-pressed));
+}
+#om-chat-dialog :is(.chat-quick-replies button, .football-card-actions button, .football-more, .chat-compose button, .chat-reset, .chat-close) {
+  color: #fff;
+  background: var(--crest-blue);
+  border: 1px solid var(--crest-line);
+  font-weight: 600;
+  text-decoration: none;
+}
+#om-chat-dialog :is(.chat-quick-replies button, .football-card-actions button, .football-more, .chat-compose button, .chat-reset, .chat-close):hover:not(:disabled) {
+  background: var(--crest-blue-hover);
+  border-color: #72a7e7;
+}
+#om-chat-dialog :is(.chat-quick-replies button, .football-card-actions button, .football-more, .chat-compose button, .chat-reset, .chat-close):active:not(:disabled) {
+  background: var(--crest-blue-pressed);
+}
+#om-chat-dialog :is(.chat-quick-replies button, .football-card-actions button, .football-more, .chat-reset) {
+  min-height: 36px;
+  padding: 6px 11px;
+}
+#om-chat-dialog :is(.chat-reset, .football-more) { border-radius: 9px; }
+#om-chat-dialog a.football-more { display: inline-flex; align-items: center; width: fit-content; }
+#om-chat-dialog .chat-compose button:disabled { opacity: .55; }
+.nav-chat-button:focus-visible,
+#om-chat-dialog :is(button, a.football-more):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 5px var(--crest-line);
+}
