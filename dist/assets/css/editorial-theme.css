@@ -1,0 +1,1129 @@
+/* Editorial British Football Magazine Theme — Warm Paper, Crisp Ink, Authentic Chelsea Royal Blue. */
+:root {
+  --ink: #111827;
+  --paper: #f5f3ee;
+  --blue: #034694;
+  --muted: #525b6b;
+  --lime: #034694;
+  --ed-paper: #f5f3ee;
+  --ed-card: #ffffff;
+  --ed-tint: #ece8de;
+  --ed-ink: #111827;
+  --ed-body: #374151;
+  --ed-muted: #525b6b;
+  --ed-line: #ddd8cc;
+  --ed-line-strong: #c5beac;
+  --ed-blue: #034694;
+  --ed-blue-dark: #023370;
+  --ed-blue-soft: #eaf1fa;
+  --ed-gold: #8c6a1f;
+  --control-focus: #034694;
+  --control-border: #c5beac;
+  --experience-line: #ddd8cc;
+}
+
+html, body {
+  background-color: var(--ed-paper) !important;
+  background-image: none !important;
+  color: var(--ed-ink) !important;
+}
+
+::selection {
+  background: var(--ed-blue);
+  color: #ffffff;
+}
+
+/* Remove generic AI neon glows, ambient light blobs, slow fade-hides, 3D tilt, and glossy sweeps. */
+.page-intro::after,
+.portrait-hero::before,
+.portrait-hero::after,
+.mc-card::before,
+.button::after,
+.nav-chat-button::before,
+.nav-chat-button::after {
+  display: none !important;
+}
+.experience-ready .reveal-ready {
+  opacity: 1 !important;
+  translate: none !important;
+}
+[data-tilt],
+[data-tilt]:hover {
+  transform: none !important;
+}
+
+.scroll-progress {
+  height: 2px;
+  background: var(--ed-blue) !important;
+  box-shadow: none !important;
+}
+
+/* Typography & Eyebrows */
+h1, h2, h3, h4 {
+  color: var(--ed-ink);
+  text-shadow: none !important;
+}
+.pl-club-guide h2,
+.pl-club-guide h3,
+.pl-club-guide h4,
+.football-search-panel h2,
+.interview-heading h2 {
+  color: var(--ed-ink) !important;
+}
+#om-chat-dialog .chat-dialog-title h2,
+#om-chat-dialog .chat-dialog-title p {
+  color: #ffffff !important;
+}
+.hero h1 span,
+.page-intro h1 span,
+.mc-card h1 span,
+.mc-legacy-title span,
+.football-hero h1 span,
+.journal-heading h1 span {
+  color: var(--ed-blue) !important;
+  text-shadow: none !important;
+}
+.eyebrow,
+.hero .eyebrow,
+.page-intro .eyebrow,
+.football-hero .eyebrow,
+.pl-club-guide .eyebrow,
+.squad-section .eyebrow,
+.journal-heading .eyebrow,
+.dashboard-heading .eyebrow {
+  color: var(--ed-blue) !important;
+}
+.section .eyebrow,
+.journal-panel .eyebrow,
+.dashboard-panel .eyebrow {
+  color: var(--ed-muted) !important;
+}
+.intro,
+.page-intro p,
+.football-hero p,
+.pl-club-guide > p,
+.section-head p,
+.dashboard-heading p,
+.journal-heading p {
+  color: var(--ed-body) !important;
+}
+
+/* Masthead Header & Real Human Portrait Avatar */
+.mc-header,
+.site-header {
+  border-bottom: 1px solid var(--ed-line);
+  background: var(--ed-paper);
+}
+.mc-header {
+  padding-top: 16px;
+  padding-bottom: 14px;
+}
+.site-header .nav {
+  border-bottom: 0 !important;
+}
+.brand,
+.mc-brand {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ed-ink) !important;
+  gap: 12px;
+}
+.brand-crest-link {
+  display: inline-flex;
+  flex: none;
+  line-height: 0;
+}
+.brand .club-crest,
+.mc-brand .club-crest,
+.mc-brand img {
+  width: 44px;
+  height: 44px;
+  border-radius: 0 !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+  transition: transform .2s ease;
+}
+.brand-crest-link:hover .club-crest {
+  transform: scale(1.05) !important;
+  filter: none !important;
+}
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+.brand-title {
+  color: var(--ed-ink) !important;
+  font-family: var(--font-display, var(--font-ui, sans-serif));
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-decoration: none;
+}
+.brand-title:hover {
+  color: var(--ed-blue) !important;
+}
+.brand-ig {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ed-blue) !important;
+  font: 700 11.5px/1.2 var(--font-ui, sans-serif);
+  letter-spacing: .04em;
+  text-decoration: none;
+  padding: 1px 0;
+}
+.brand-ig:hover {
+  color: var(--ed-blue-dark) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Clean Editorial Navigation Links */
+.mc-nav {
+  border-top-color: var(--ed-line);
+}
+.mc-nav > a,
+.mc-menu > summary {
+  color: var(--ed-body) !important;
+  font-weight: 600;
+}
+.mc-nav > a:hover,
+.mc-menu > summary:hover {
+  color: var(--ed-blue) !important;
+}
+.mc-nav > a[aria-current] {
+  border-color: var(--ed-blue) !important;
+  color: var(--ed-blue) !important;
+  font-weight: 700;
+}
+.site-header .navlinks {
+  color: var(--ed-body);
+}
+.site-header .navlinks > a {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: var(--ed-body) !important;
+  padding: 10px 4px;
+  box-shadow: none !important;
+}
+.site-header .navlinks > a:hover {
+  background: transparent !important;
+  color: var(--ed-blue) !important;
+}
+.site-header .navlinks > a[aria-current="page"] {
+  background: transparent !important;
+  color: var(--ed-blue) !important;
+  box-shadow: 0 2px 0 var(--ed-blue) !important;
+  font-weight: 700;
+}
+.site-header .dropdown-toggle,
+.site-header .menu-toggle {
+  background: var(--ed-card) !important;
+  color: var(--ed-ink) !important;
+  border: 1px solid var(--ed-line-strong) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+.site-header .dropdown-toggle:hover,
+.site-header .menu-toggle:hover {
+  background: var(--ed-blue-soft) !important;
+  border-color: var(--ed-blue) !important;
+  color: var(--ed-blue) !important;
+}
+.dropdown-panel,
+.mc-menu > div {
+  background: var(--ed-card) !important;
+  border: 1px solid var(--ed-line-strong) !important;
+  box-shadow: 0 12px 32px rgba(17, 24, 39, 0.10) !important;
+  border-radius: 10px;
+}
+.dropdown-panel a,
+.mc-menu > div a {
+  color: var(--ed-ink) !important;
+  border-radius: 6px;
+}
+.dropdown-panel a:hover,
+.mc-menu > div a:hover {
+  background: var(--ed-blue-soft) !important;
+  color: var(--ed-blue) !important;
+}
+.nav-social {
+  background: var(--ed-card);
+  color: var(--ed-ink);
+  border: 1px solid var(--ed-line-strong);
+  border-radius: 8px;
+}
+.nav-social:hover {
+  border-color: var(--ed-blue);
+  color: var(--ed-blue);
+  background: var(--ed-blue-soft);
+}
+
+/* Understated, Refined Bot Chelsea Launcher (No Pulsing Neon Aura) */
+.nav-chat-button,
+.mc-header .mc-chat-button {
+  background: var(--ed-blue) !important;
+  border: 1px solid var(--ed-blue-dark) !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+  box-shadow: 0 2px 8px rgba(3, 70, 148, 0.18) !important;
+  padding: 5px 14px 5px 8px;
+}
+.nav-chat-button:hover,
+.mc-header .mc-chat-button:hover {
+  background: var(--ed-blue-dark) !important;
+  filter: none !important;
+}
+.nav-chat-button .robot3d {
+  animation: none !important;
+}
+.chat-dialog-header {
+  background: var(--ed-blue) !important;
+}
+.chat-dialog-header::after {
+  display: none !important;
+}
+
+/* Flat Editorial Primary & Secondary Controls */
+html body :is(
+  button:not(.gallery-open,.nav-chat-button,.pl-club-btn,.pl-tab-btn,.pl-pos-btn,.pl-panel-close,.pl-player-btn,.menu-toggle,.dropdown-toggle,.journal-secondary,.motion-toggle,.football-presets button,.match-actions button,.photo-close,.photo-prev,.photo-next),
+  a.button:not(.button-outline),
+  input[type="submit"],
+  input[type="button"],
+  #om-chat-dialog a.football-more
+) {
+  background: var(--ed-blue) !important;
+  border: 1px solid var(--ed-blue) !important;
+  color: #ffffff !important;
+  border-radius: 10px;
+  box-shadow: none !important;
+}
+html body :is(
+  button:not(.gallery-open,.nav-chat-button,.pl-club-btn,.pl-tab-btn,.pl-pos-btn,.pl-panel-close,.pl-player-btn,.menu-toggle,.dropdown-toggle,.journal-secondary,.motion-toggle,.football-presets button,.match-actions button,.photo-close,.photo-prev,.photo-next),
+  a.button:not(.button-outline),
+  input[type="submit"],
+  input[type="button"],
+  #om-chat-dialog a.football-more
+):hover:not(:disabled) {
+  background: var(--ed-blue-dark) !important;
+  border-color: var(--ed-blue-dark) !important;
+  filter: none !important;
+  box-shadow: 0 4px 12px rgba(3, 70, 148, 0.18) !important;
+}
+.textlink,
+.button-outline,
+.journal-secondary,
+.motion-toggle {
+  background: var(--ed-card) !important;
+  color: var(--ed-ink) !important;
+  border: 1px solid var(--ed-line-strong) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+.textlink:hover,
+.button-outline:hover,
+.journal-secondary:hover,
+.motion-toggle:hover {
+  background: var(--ed-blue-soft) !important;
+  color: var(--ed-blue) !important;
+  border-color: var(--ed-blue) !important;
+  box-shadow: none !important;
+}
+.motion-toggle[aria-pressed="true"] {
+  color: var(--ed-blue) !important;
+  border-color: var(--ed-blue) !important;
+}
+html body :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--ed-blue) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px rgba(3, 70, 148, 0.16) !important;
+}
+
+/* Home Page — Editorial Match Centre & Story Rail */
+.mc-layout {
+  margin-top: 24px;
+  margin-bottom: 34px;
+}
+.mc-card {
+  background: var(--ed-card) !important;
+  border: 1px solid var(--ed-line) !important;
+  border-top: 4px solid var(--ed-blue) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 4px 20px rgba(17, 24, 39, 0.05) !important;
+  color: var(--ed-ink) !important;
+}
+.mc-badge {
+  background: var(--ed-blue-soft) !important;
+  color: var(--ed-blue) !important;
+  font-size: 12px;
+  padding: 5px 12px;
+}
+.mc-card[data-phase="live"] .mc-badge {
+  background: #e4f5ec !important;
+  color: #0f7a4a !important;
+}
+.mc-card[data-phase="live"] .mc-badge::before {
+  background: #0f7a4a !important;
+  box-shadow: none !important;
+}
+.mc-card[data-phase="hold"] .mc-badge,
+.mc-card[data-phase="waiting"] .mc-badge {
+  background: #fdf3dc !important;
+  color: #8a5b08 !important;
+}
+.mc-wire {
+  color: var(--ed-muted) !important;
+  font-weight: 700;
+}
+.mc-card h1 {
+  color: var(--ed-ink) !important;
+}
+.mc-league,
+.mc-empty,
+.mc-source,
+.mc-result span {
+  color: var(--ed-muted) !important;
+}
+.mc-team b,
+.mc-result strong {
+  color: var(--ed-ink) !important;
+}
+.mc-mark {
+  width: auto !important;
+  height: auto !important;
+  min-width: 56px;
+  min-height: 44px;
+  border-radius: 8px;
+  background: var(--ed-tint);
+  color: var(--ed-ink);
+  box-shadow: none;
+}
+.mc-mark.has-crest {
+  background: transparent;
+}
+.mc-cta {
+  background: var(--ed-blue) !important;
+  border: 1px solid var(--ed-blue) !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+.mc-cta:hover {
+  background: var(--ed-blue-dark) !important;
+}
+.mc-story {
+  background: var(--ed-card) !important;
+  border: 1px solid var(--ed-line) !important;
+  border-radius: 14px !important;
+  color: var(--ed-ink) !important;
+  box-shadow: 0 2px 12px rgba(17, 24, 39, 0.04);
+}
+.mc-voice {
+  border-left: 4px solid var(--ed-blue) !important;
+}
+.mc-kicker {
+  color: var(--ed-gold) !important;
+}
+.mc-story h2 {
+  color: var(--ed-ink) !important;
+}
+.mc-story p {
+  color: var(--ed-body) !important;
+}
+.mc-story a {
+  color: var(--ed-blue) !important;
+}
+.mc-story a:hover {
+  color: var(--ed-blue-dark) !important;
+}
+
+/* Home Hero & Framed Photography */
+.hero-photo {
+  border: 6px solid var(--ed-card) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 14px 36px rgba(17, 24, 39, 0.12) !important;
+}
+.portrait-hero .ticket {
+  background: var(--ed-card) !important;
+  color: var(--ed-ink) !important;
+  border: 1px solid var(--ed-line-strong) !important;
+  box-shadow: 0 10px 26px rgba(17, 24, 39, 0.12) !important;
+}
+.portrait-hero .ticket span {
+  color: var(--ed-blue) !important;
+}
+.hero-bottom {
+  border-top: 1px solid var(--ed-line) !important;
+  color: var(--ed-muted) !important;
+}
+.hero-bottom b {
+  color: var(--ed-ink) !important;
+}
+
+/* Editorial Broadcast Team Scorebug Chips (Zero Fake Shields, Zero Glow Halo) */
+.ohm-club-chip,
+.mc-team-crest,
+.mc-team-crest[data-favorite="true"] {
+  filter: none !important;
+}
+.ohm-club-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  font: 800 13px/1 var(--font-ui, sans-serif);
+  letter-spacing: .07em;
+  color: var(--kit-ink, #ffffff);
+  background: var(--kit-bg, #034694);
+  border: 1px solid var(--kit-border, #023370);
+  border-left: 5px solid var(--kit-trim, #c9a227);
+  border-radius: 7px;
+  box-shadow: 0 2px 6px rgba(17, 24, 39, 0.12);
+  user-select: none;
+}
+.mc-team-crest.ohm-club-chip {
+  min-width: 68px;
+  height: 44px;
+  padding: 0 10px 0 8px;
+  font-size: 16px;
+  border-left-width: 6px;
+  border-radius: 9px;
+}
+.pl-match-crest.ohm-club-chip {
+  min-width: 48px;
+  height: 28px;
+  padding: 0 7px 0 6px;
+  font-size: 11px;
+  border-left-width: 4px;
+  border-radius: 6px;
+}
+.pl-panel-crest.ohm-club-chip {
+  min-width: 64px;
+  height: 44px;
+  padding: 0 10px 0 8px;
+  font-size: 15px;
+  border-left-width: 6px;
+  border-radius: 9px;
+}
+
+/* Football Hub — Editorial Search, Match Cards & 20-Club Color Bar Directory */
+.football-orbit {
+  background: var(--ed-card) !important;
+  border: 2px solid var(--ed-blue) !important;
+  box-shadow: 0 6px 20px rgba(17, 24, 39, 0.06) !important;
+  color: var(--ed-ink) !important;
+}
+.football-orbit:before {
+  border-color: var(--ed-line-strong) !important;
+}
+.football-orbit:after {
+  border-color: var(--ed-line) !important;
+}
+.football-orbit span {
+  color: var(--ed-gold) !important;
+}
+.football-orbit b {
+  color: var(--ed-blue) !important;
+}
+.football-search-panel,
+.pl-player-search-box {
+  background: var(--ed-card) !important;
+  border: 1px solid var(--ed-line) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 2px 12px rgba(17, 24, 39, 0.04);
+}
+.football-search-panel label,
+.pl-player-search-box label {
+  color: var(--ed-ink) !important;
+}
+.football-search-row input,
+.pl-player-search-row input {
+  background: #faf9f6 !important;
+  color: var(--ed-ink) !important;
+  border: 1px solid var(--ed-line-strong) !important;
+  border-radius: 10px;
+}
+.football-search-row input::placeholder,
+.pl-player-search-row input::placeholder {
+  color: #6b7280;
+}
+.football-presets button,
+.match-actions button {
+  background: var(--ed-paper) !important;
+  color: var(--ed-ink) !important;
+  border: 1px solid var(--ed-line-strong) !important;
+  font-weight: 600;
+}
+.football-presets button:hover,
+.match-actions button:hover {
+  background: var(--ed-blue-soft) !important;
+  border-color: var(--ed-blue) !important;
+  color: var(--ed-blue) !important;
+}
+.football-filter summary {
+  color: var(--ed-body);
+  font-weight: 600;
+  cursor: pointer;
+}
+.football-privacy,
+.football-source,
+.football-page-summary,
+.pl-crest-source {
+  color: var(--ed-muted) !important;
+}
+.pl-crest-source a,
+.pl-panel-footer a {
+  color: var(--ed-blue) !important;
+}
+.football-empty,
+.football-message {
+  background: #faf9f6 !important;
+  border: 1px dashed var(--ed-line-strong) !important;
+  border-radius: 12px;
+  color: var(--ed-body) !important;
+}
+.football-empty b {
+  color: var(--ed-ink) !important;
+}
+.football-loading {
+  color: var(--ed-blue) !important;
+  font-weight: 600;
+}
+.match-card {
+  background: var(--ed-card) !important;
+  border: 1px solid var(--ed-line) !important;
+  border-radius: 12px;
+  color: var(--ed-ink) !important;
+  box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
+}
+.match-meta,
+.match-time {
+  color: var(--ed-muted) !important;
+}
+.match-status {
+  color: var(--ed-blue) !important;
+}
+.match-team,
+.match-score {
+  color: var(--ed-ink) !important;
+}
+.football-probabilities span {
+  background: var(--ed-paper) !important;
+  border: 1px solid var(--ed-line);
+  border-radius: 8px;
+  color: var(--ed-ink);
+}
+.lineup-team {
+  background: #faf9f6 !important;
+  border: 1px solid var(--ed-line) !important;
+  border-radius: 10px;
+}
+.lineup-team ol {
+  color: var(--ed-body) !important;
+}
+
+/* 20-Club Horizontal Sports Directory */
+.pl-club-guide ul#pl-club-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 215px), 1fr)) !important;
+  gap: 10px !important;
+}
+.pl-club-btn {
+  min-height: 62px !important;
+  padding: 10px 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 11px !important;
+  text-align: left !important;
+  background: var(--ed-card) !important;
+  border: 1px solid var(--ed-line) !important;
+  border-radius: 10px !important;
+  color: var(--ed-ink) !important;
+  box-shadow: 0 1px 3px rgba(17, 24, 39, 0.04) !important;
+}
+.pl-club-btn:hover {
+  background: #fafbfe !important;
+  border-color: var(--ed-blue) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(3, 70, 148, 0.09) !important;
+}
+.pl-club-btn[aria-pressed="true"] {
+  background: var(--ed-blue-soft) !important;
+  border-color: var(--ed-blue) !important;
+  box-shadow: 0 0 0 1px var(--ed-blue) !important;
+}
+.pl-club-stripe {
+  flex: none;
+  width: 6px;
+  height: 36px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--kit-a, #034694) 58%, var(--kit-b, #c9a227) 58%);
+  box-shadow: inset 0 0 0 1px rgba(17, 24, 39, 0.14);
+}
+.pl-club-copy {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  gap: 2px;
+}
+.pl-club-copy strong {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ed-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pl-club-copy small {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ed-muted);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pl-club-code {
+  flex: none;
+  font: 700 11px/1 var(--font-ui, sans-serif);
+  letter-spacing: .06em;
+  color: var(--ed-muted);
+  background: var(--ed-paper);
+  border: 1px solid var(--ed-line);
+  border-radius: 6px;
+  padding: 5px 6px;
+}
+.pl-club-btn[aria-pressed="true"] .pl-club-code {
+  background: var(--ed-blue);
+  border-color: var(--ed-blue);
+  color: #ffffff;
+}
+
+/* Player Search Cards & Club Drawer Panel */
+.pl-player-card,
+.pl-club-panel {
+  background: var(--ed-card) !important;
+  border: 1px solid var(--ed-line) !important;
+  border-top: 3px solid var(--ed-blue) !important;
+  color: var(--ed-ink) !important;
+  box-shadow: 0 6px 22px rgba(17, 24, 39, 0.06) !important;
+}
+.pl-player-card-head h3,
+.pl-panel-identity h3 {
+  color: var(--ed-ink) !important;
+}
+.pl-player-card-head p,
+.pl-panel-identity p,
+.pl-panel-footer,
+.pl-live-note {
+  color: var(--ed-body) !important;
+}
+.pl-panel-head {
+  border-bottom-color: var(--ed-line) !important;
+}
+.pl-panel-footer {
+  border-top-color: var(--ed-line) !important;
+}
+.pl-player-jersey {
+  border-color: rgba(17, 24, 39, 0.12) !important;
+  box-shadow: 0 2px 8px rgba(17, 24, 39, 0.12) !important;
+}
+.pl-player-tag {
+  background: var(--ed-blue-soft) !important;
+  border-color: #c2d7f2 !important;
+  color: var(--ed-blue) !important;
+}
+.pl-player-tag-muted {
+  background: var(--ed-paper) !important;
+  border-color: var(--ed-line) !important;
+  color: var(--ed-body) !important;
+}
+.pl-panel-close,
+.pl-tab-btn,
+.pl-pos-btn {
+  background: var(--ed-paper) !important;
+  border: 1px solid var(--ed-line-strong) !important;
+  color: var(--ed-ink) !important;
+}
+.pl-panel-close:hover,
+.pl-tab-btn:hover,
+.pl-pos-btn:hover {
+  background: var(--ed-blue-soft) !important;
+  border-color: var(--ed-blue) !important;
+  color: var(--ed-blue) !important;
+}
+.pl-tab-btn[aria-selected="true"],
+.pl-pos-btn[aria-pressed="true"] {
+  background: var(--ed-blue) !important;
+  border-color: var(--ed-blue) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+.pl-squad-group,
+.pl-live-note {
+  background: #faf9f6 !important;
+  border-color: var(--ed-line) !important;
+}
+.pl-squad-group h4 {
+  color: var(--ed-blue) !important;
+}
+.pl-player-btn {
+  background: var(--ed-card) !important;
+  border: 1px solid var(--ed-line) !important;
+  color: var(--ed-ink) !important;
+}
+.pl-player-btn:hover {
+  background: var(--ed-blue-soft) !important;
+  border-color: var(--ed-blue) !important;
+}
+.pl-player-sub {
+  color: var(--ed-muted) !important;
+}
+
+/* About, Favorites, Coaches, Squad, Gallery & Dream Pages */
+.breadcrumb {
+  color: var(--ed-muted) !important;
+}
+.breadcrumb a:hover {
+  color: var(--ed-blue) !important;
+}
+nav.page-tabs.category-nav {
+  border-bottom-color: var(--ed-line) !important;
+}
+.category-tab {
+  color: var(--ed-body) !important;
+}
+.category-tab:hover {
+  color: var(--ed-blue) !important;
+  background: var(--ed-blue-soft) !important;
+}
+.category-tab[aria-current="page"] {
+  background: var(--ed-blue) !important;
+  color: #ffffff !important;
+  border-bottom-color: var(--ed-blue) !important;
+}
+.light {
+  background: var(--ed-card) !important;
+  background-image: none !important;
+  border-top: 1px solid var(--ed-line);
+  border-bottom: 1px solid var(--ed-line);
+  color: var(--ed-ink) !important;
+}
+.about-copy {
+  color: var(--ed-body) !important;
+}
+.stats {
+  border-top-color: var(--ed-line) !important;
+}
+.stats strong,
+.signature {
+  color: var(--ed-blue) !important;
+}
+.stats span {
+  color: var(--ed-muted) !important;
+}
+.squad-section,
+.gallery-section {
+  background: var(--ed-paper) !important;
+  background-image: none !important;
+  border-top: 1px solid var(--ed-line);
+}
+.player.has-photo,
+.coach-photo-card,
+.squad-card,
+.explore-card {
+  background: var(--ed-card) !important;
+  background-image: none !important;
+  border: 1px solid var(--ed-line) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 3px 14px rgba(17, 24, 39, 0.05) !important;
+  color: var(--ed-ink) !important;
+}
+.player.has-photo .role,
+.coach-photo-card .role,
+.gallery-item figcaption span {
+  color: var(--ed-blue) !important;
+}
+.player.has-photo h3,
+.coach-photo-card h3,
+.squad-card h3,
+.gallery-item h3 {
+  color: var(--ed-ink) !important;
+}
+.person-copy p,
+.squad-card small,
+.squad-card a,
+.image-credit {
+  color: var(--ed-muted) !important;
+}
+.squad-card a:hover {
+  color: var(--ed-blue) !important;
+}
+.squad-monogram {
+  background: linear-gradient(155deg, #034694 0%, #05285a 100%) !important;
+}
+.person-photo,
+.coach-photo-card .person-photo {
+  background: #034694 !important;
+  object-fit: cover !important;
+}
+.squad-number {
+  color: #f4dca0 !important;
+}
+.squad-tools,
+.gallery-toolbar {
+  border-top-color: var(--ed-line) !important;
+  color: var(--ed-body);
+}
+.squad-tools select,
+.gallery-toolbar select {
+  background: var(--ed-card) !important;
+  color: var(--ed-ink) !important;
+  border: 1px solid var(--ed-line-strong) !important;
+}
+.gallery-open {
+  background: var(--ed-tint) !important;
+  border: 1px solid var(--ed-line) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 3px 14px rgba(17, 24, 39, 0.06) !important;
+}
+.gallery-wide img {
+  object-fit: cover !important;
+  object-position: center 30%;
+}
+.image-open-label {
+  background: rgba(17, 24, 39, 0.82) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+.photo-dialog {
+  background: var(--ed-card) !important;
+  color: var(--ed-ink) !important;
+  border: 1px solid var(--ed-line-strong) !important;
+}
+.photo-dialog button {
+  background: var(--ed-paper) !important;
+  color: var(--ed-ink) !important;
+  border: 1px solid var(--ed-line-strong) !important;
+}
+.photo-dialog button:hover {
+  background: var(--ed-blue-soft) !important;
+  border-color: var(--ed-blue) !important;
+  color: var(--ed-blue) !important;
+}
+.photo-dialog p {
+  color: var(--ed-muted) !important;
+}
+
+/* Dream Section — Heritage Chelsea Royal Blue Feature Spread + Cream Ticket */
+.dream {
+  background: var(--ed-blue) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+}
+.dream .eyebrow {
+  color: #f4dca0 !important;
+}
+.dream h2,
+.dream strong {
+  color: #ffffff !important;
+}
+.dream p {
+  color: #dbe8f9 !important;
+}
+.dream-ticket {
+  background: var(--ed-paper) !important;
+  color: var(--ed-ink) !important;
+  border: 1px solid rgba(17, 24, 39, 0.18) !important;
+  box-shadow: 0 18px 40px rgba(2, 16, 40, 0.28) !important;
+}
+.dream-ticket strong,
+.dream-ticket p {
+  color: var(--ed-ink) !important;
+}
+.ticket-note {
+  color: #cfe0f6 !important;
+}
+
+/* Dashboard & Local Journal Pages */
+.journal-notice,
+.journal-summary article,
+.journal-panel,
+.journal-entry,
+.journal-empty-card,
+.interview-desk,
+.interview-sources article,
+.dashboard-stats article,
+.dashboard-panel {
+  background: var(--ed-card) !important;
+  background-image: none !important;
+  border: 1px solid var(--ed-line) !important;
+  border-radius: 12px !important;
+  color: var(--ed-ink) !important;
+  box-shadow: 0 2px 12px rgba(17, 24, 39, 0.04) !important;
+}
+.journal-notice {
+  border-left: 4px solid var(--ed-blue) !important;
+}
+.journal-notice span,
+.journal-summary span,
+.journal-entry p,
+.journal-entry small,
+.journal-empty,
+.journal-empty-card p,
+.journal-footnote,
+.interview-heading > p,
+.interview-sources p,
+.interview-policy {
+  color: var(--ed-body) !important;
+}
+.journal-summary strong,
+.dashboard-stats strong,
+.journal-status,
+.interview-sources span {
+  color: var(--ed-blue) !important;
+}
+.journal-empty-card strong,
+.journal-entry h3,
+.interview-sources h3 {
+  color: var(--ed-ink) !important;
+}
+.journal-memory {
+  background: var(--ed-blue) !important;
+  border: 1px solid var(--ed-blue-dark) !important;
+  border-radius: 14px !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 24px rgba(3, 70, 148, 0.14) !important;
+}
+.journal-memory .eyebrow,
+.memory-score b {
+  color: #f4dca0 !important;
+}
+.journal-memory h2,
+.journal-memory a,
+.memory-score {
+  color: #ffffff !important;
+}
+.journal-memory p {
+  color: #dce9fa !important;
+}
+.journal-memory > .button {
+  background: #ffffff !important;
+  color: var(--ed-blue) !important;
+  border-color: #ffffff !important;
+}
+.journal-memory > .button:hover {
+  background: var(--ed-paper) !important;
+}
+.journal-panel label {
+  color: var(--ed-ink) !important;
+  font-weight: 600;
+}
+.journal-panel input,
+.journal-panel textarea,
+.journal-panel select {
+  background: #faf9f6 !important;
+  color: var(--ed-ink) !important;
+  border: 1px solid var(--ed-line-strong) !important;
+  color-scheme: light !important;
+}
+.journal-backup {
+  border-bottom-color: var(--ed-line) !important;
+}
+.journal-entry .entry-tag {
+  background: var(--ed-blue-soft) !important;
+  color: var(--ed-blue) !important;
+  font-weight: 600;
+}
+.journal-entry blockquote {
+  border-left-color: var(--ed-blue) !important;
+  color: var(--ed-ink) !important;
+}
+.interview-feature {
+  background: var(--ed-paper) !important;
+  border: 1px solid var(--ed-line);
+  border-radius: 10px;
+  color: var(--ed-ink) !important;
+}
+.interview-label {
+  color: var(--ed-blue) !important;
+}
+.interview-sources a,
+.journal-bottom-links a {
+  color: var(--ed-blue) !important;
+  border-bottom-color: rgba(3, 70, 148, 0.35) !important;
+}
+
+/* Page Pager & Footer */
+.page-pager a {
+  background: var(--ed-card) !important;
+  border: 1px solid var(--ed-line) !important;
+  border-radius: 12px !important;
+  color: var(--ed-ink) !important;
+  box-shadow: 0 2px 8px rgba(17, 24, 39, 0.04) !important;
+}
+.page-pager a:hover {
+  border-color: var(--ed-blue) !important;
+  color: var(--ed-blue) !important;
+  box-shadow: 0 4px 14px rgba(3, 70, 148, 0.08) !important;
+}
+.page-pager small {
+  color: var(--ed-muted) !important;
+}
+.footer {
+  border-top-color: var(--ed-line) !important;
+  color: var(--ed-muted) !important;
+}
+.footer strong {
+  color: var(--ed-ink) !important;
+}
+.footer a {
+  color: var(--ed-blue);
+}
+
+/* Mobile Nav Overrides on Light Paper */
+@media (max-width: 1200px) {
+  .site-header .navlinks {
+    border-top-color: var(--ed-line) !important;
+  }
+  .site-header .navlinks > a[aria-current="page"] {
+    box-shadow: inset 3px 0 0 var(--ed-blue) !important;
+    background: var(--ed-blue-soft) !important;
+  }
+}
+@media (max-width: 540px) {
+  .brand .club-crest,
+  .mc-brand .club-crest {
+    width: 36px;
+    height: 36px;
+  }
+  .brand-title {
+    font-size: 15px;
+  }
+  .brand-ig {
+    font-size: 10.5px;
+  }
+  .pl-club-guide ul#pl-club-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .pl-club-btn {
+    padding: 9px 10px !important;
+    gap: 8px !important;
+  }
+  .pl-club-copy strong {
+    font-size: 13px;
+  }
+  .pl-club-code {
+    display: none;
+  }
+}

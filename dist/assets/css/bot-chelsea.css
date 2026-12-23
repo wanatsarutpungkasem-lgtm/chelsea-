@@ -117,3 +117,39 @@
   outline-offset: 1px;
   box-shadow: 0 0 0 5px var(--crest-line);
 }
+
+/* High-contrast live score card inside Bot Chelsea across every page. */
+#om-chat-dialog > .football-card {
+  margin: 10px 14px 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #c6d7f2;
+  color: #0e2240;
+  box-shadow: 0 2px 8px #0a1f4412;
+}
+#om-chat-dialog > .football-card .football-prediction-title {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #072047;
+}
+#om-chat-dialog > .football-card .football-summary {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: #163259;
+}
+#om-chat-dialog > .football-card .football-source {
+  margin: 0;
+  padding-top: 6px;
+  border-top: 1px solid #e3ebf7;
+  font-size: 10px;
+  color: #466082;
+}
+#om-chat-dialog > .football-card .football-card-actions {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #e8eef8;
+}

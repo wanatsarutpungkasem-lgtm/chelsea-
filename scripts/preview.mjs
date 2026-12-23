@@ -26,7 +26,7 @@ const football = process.argv.includes('--live-football') ? request=>fetch('http
   }
 }) : createFootballHandler({ getKey: () => process.env.FOOTBALL_API_KEY });
 const chelseaNext=createChelseaNextHandler();
-const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'application/javascript', '.mjs': 'application/javascript', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml' };
+const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'application/javascript', '.mjs': 'application/javascript', '.json': 'application/json; charset=utf-8', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
 const port = Number(process.env.PORT || 4173);
 const server = createServer(async (req, res) => {
   try {

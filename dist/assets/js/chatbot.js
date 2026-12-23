@@ -12,8 +12,9 @@
   launcher.setAttribute('aria-controls', 'om-chat-dialog');
   launcher.setAttribute('aria-expanded', 'false');
   launcher.innerHTML = robotMarkup + '<span class="chat-launcher-copy"><b>Bot Chelsea</b><small>FOOTBALL COMPANION</small></span><span class="chat-ready-dot" aria-hidden="true"></span>';
-  const nav = document.querySelector('.nav');
+  const nav = document.querySelector('.nav') || document.querySelector('.mc-nav');
   if (!nav) return;
+  if (nav.classList.contains('mc-nav')) launcher.classList.add('mc-chat-button');
   const oldSocial = nav.querySelector('.nav-social');
   if (oldSocial) oldSocial.replaceWith(launcher); else nav.append(launcher);
   document.querySelector('header')?.classList.add('chat-site-header');
@@ -202,6 +203,25 @@
       } else if(selectedTopic==='football-chelsea-week'||weekly.weeklyQuestion(text)){
         const data=await weekly.loadChelseaWeek();if(epoch!==currentEpoch)return;typing.remove();message('bot',weekly.weekSummary(data));
       } else {
+      let handledPlayer = false;
+      if (!selectedTopic && !explicitRequest && !faqTopic && !/(ผลบอล|สกอร์|โปรแกรมบอล|บอลวันนี้|บอลสด|บอลเมื่อวาน|คู่ยังไม่เริ่ม|คู่จบแล้ว|กำลังแข่ง|\svs\s|พบ|เจอ|line[ -]?up|ไลน์อั[พป]|\d{4}-\d{2}-\d{2})/iu.test(text)) {
+        try {
+          const [{loadSquadCatalog, searchPlayers}, {crestFor}] = await Promise.all([import('./player-search.mjs'), import('./club-crests.mjs')]);
+          if (!crestFor(text)) {
+            const catalog = await loadSquadCatalog();
+            const hits = searchPlayers(catalog, text, 4);
+            if (epoch !== currentEpoch) return;
+            if (hits.length) {
+              typing.remove();
+              const lines = hits.map(p => `${p.name}${p.thaiName ? ' (' + p.thaiName + ')' : ''}\nสโมสร: ${p.club.thai} (${p.club.name}) · ${p.number != null ? 'เบอร์ ' + p.number : 'เบอร์รอยืนยัน'} · ตำแหน่ง: ${p.posLabel}\nผู้จัดการทีม: ${p.manager}`);
+              lines.push(`ข้อมูลชุดนักเตะพรีเมียร์ลีก ${catalog.season} (อัปเดต ${catalog.updatedAt}) · ดูแมตช์และ 11 ตัวจริงได้ที่หน้าศูนย์ฟุตบอลครับ 💙`);
+              botReply(lines.join('\n\n'));
+              handledPlayer = true;
+            }
+          }
+        } catch {}
+      }
+      if (!handledPlayer) {
       let request = explicitRequest || await footballRequest(text, selectedTopic, faqTopic);
       if (request?.mode === 'featured-lineup') {
         if (!selectedMatch) throw new Error('ยังไม่พบโปรแกรมเชลซีที่ยืนยันเวลาแล้วครับ');
@@ -225,6 +245,7 @@
         if (epoch !== currentEpoch) return;
         typing.remove();
         botReply(getAnswer(faqTopic));
+      }
       }
       }
     } catch (error) {

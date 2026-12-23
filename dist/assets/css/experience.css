@@ -160,7 +160,7 @@ button[aria-busy=true]::before{content:'';display:inline-block;vertical-align:mi
 html.motion-off :is(button,a){translate:none!important}
 
 /* Keep the motion preference with navigation rather than covering page content. */
-.dropdown-panel .motion-toggle{position:relative;inset:auto;display:block;width:100%;max-width:none;margin-top:6px;text-align:left;border-radius:6px;font-size:12px;box-shadow:none;padding:11px 14px}
+.dropdown-panel .motion-toggle,.mc-menu > div .motion-toggle{position:relative;inset:auto;display:block;width:100%;max-width:none;margin-top:6px;text-align:left;border-radius:8px;font-size:12px;box-shadow:none;padding:10px 12px}
 @media(min-width:1400px){.site-header .navlinks{font-size:12px;gap:16px}.site-header .brand{font-size:18px}}
 @media(max-width:380px){
  .site-header .nav{gap:6px}

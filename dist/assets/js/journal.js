@@ -1,12 +1,12 @@
 import {JOURNAL_KEY,validateEntry,parseBackup} from './journal-model.mjs';
 import {pendingImports} from './journal-cloud.mjs';
 const $=selector=>document.querySelector(selector);
-const form=$('#journal-form'),status=$('#journal-status'),list=$('#journal-entries'),save=$('#save-journal');
-const tell=text=>{status.textContent=text;};
+const form=$('#journal-form'),status=$('#journal-status'),list=$('#journal-entries'),save=$('#save-journal'),refreshButton=$('#refresh-journal');
+const tell=text=>{if(status)status.textContent=text;};
 const node=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
 const mode=document.body.dataset.journalMode==='local'?'local':'public';
 let local=[],entries=[],healthy=true,request=0,loading=false,loadFailed=false,busy=false;
-if(mode==='local')try{const raw=localStorage.getItem(JOURNAL_KEY);if(raw)local=parseBackup(raw);}catch{healthy=false;}
+try{const raw=localStorage.getItem(JOURNAL_KEY);if(raw)local=parseBackup(raw);}catch{healthy=false;}
 function reset(){form.reset();form.elements.id.value='';$('#editor-title').textContent='เขียนบันทึกใหม่';}
 function saveLocal(next){
  if(!healthy)throw Error('อ่านบันทึกเดิมในเครื่องไม่ได้ จึงหยุดการเขียนทับไว้');
@@ -15,6 +15,11 @@ function saveLocal(next){
  local=next;entries=local;
 }
 function controls(){
+ if(refreshButton){
+  refreshButton.disabled=busy||loading;
+  refreshButton.setAttribute('aria-busy',String(loading));
+  refreshButton.textContent=loading?'กำลังโหลด…':'โหลดข้อมูลใหม่';
+ }
  if(mode==='local'){
   save.disabled=busy||!healthy;
   $('#import-journal').disabled=busy||!healthy;
@@ -33,7 +38,26 @@ function render(){
   .sort((a,b)=>b.matchDate.localeCompare(a.matchDate)||b.createdAt.localeCompare(a.createdAt));
  list.replaceChildren();
  if(!filtered.length){
-  const empty=loading?'กำลังโหลดโพสต์สาธารณะ…':loadFailed?'ยังโหลดโพสต์สาธารณะไม่ได้ แต่ยังเปิดสมุดในเครื่องนี้ได้':entries.length?'ไม่พบบันทึกตามตัวกรอง':mode==='public'?'ยังไม่มีโพสต์สาธารณะให้แสดง':'ยังไม่มีบันทึกในเครื่องนี้';
+  if(mode==='public'&&!loading&&!entries.length){
+   const card=node('div',undefined,'journal-empty-card');
+   const title=loadFailed?'สมุดบันทึกสาธารณะยังไม่พร้อมเชื่อมต่อตอนนี้':'ยังไม่มีบันทึกสาธารณะที่เผยแพร่';
+   const copy=loadFailed
+    ?'ตอนนี้ยังดึงโพสต์จากระบบคลาวด์ไม่สำเร็จ แต่พี่โอห์มยังเขียนและอ่านความทรงจำหลังเกมในสมุดส่วนตัวบนเครื่องนี้ได้ตามปกติครับ'
+    :'พื้นที่นี้รอเรื่องเล่าหลังเกมฉบับแรกจากพี่โอห์ม หากอยากจดความรู้สึกเก็บไว้ก่อน สามารถเริ่มเขียนในสมุดบนเครื่องนี้ได้เลยครับ';
+   card.append(node('strong',title),node('p',copy));
+   if(healthy&&local.length)card.append(node('p',`ในเบราว์เซอร์นี้มีบันทึกส่วนตัวเก็บอยู่แล้ว ${local.length} เรื่อง`));
+   const actions=node('div',undefined,'journal-empty-actions');
+   const openLocal=node('a','เปิดสมุดในเครื่อง ↗','button');openLocal.href='journal-local.html';
+   actions.append(openLocal);
+   if(loadFailed){
+    const retry=node('button','ลองโหลดอีกครั้ง','journal-secondary');retry.type='button';
+    retry.addEventListener('click',()=>loadEntries());
+    actions.append(retry);
+   }
+   card.append(actions);
+   list.append(card);return;
+  }
+  const empty=loading?'กำลังโหลดโพสต์สาธารณะ…':entries.length?'ไม่พบบันทึกตามตัวกรอง':'ยังไม่มีบันทึกในเครื่องนี้ เริ่มเขียนจากแมตช์ที่ประทับใจได้เลยครับ';
   list.append(node('p',empty,'journal-empty'));return;
  }
  for(const e of filtered){
@@ -57,6 +81,7 @@ async function loadEntries(){
  if(next==='local')return;
  try{
   const config=window.OM_CHAT_CONFIG;
+  if(!config?.supabaseUrl||!config?.publishableKey)throw Error('ยังไม่ได้ตั้งค่าระบบบันทึกสาธารณะ');
   const url=new URL('/rest/v1/journal_publications',config.supabaseUrl);
   url.search=new URLSearchParams({select:'content',order:'published_at.desc',limit:'500'});
   const response=await fetch(url,{method:'GET',headers:{apikey:config.publishableKey},credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(6500)});

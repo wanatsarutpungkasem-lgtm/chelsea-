@@ -16,9 +16,16 @@ export function normalize(value = '') {
 }
 const aliases = [
   ['chelsea', /เชลซี|chelsea/iu], ['arsenal', /อาร์เซนอล|อาร์เซน่อล|arsenal/iu],
-  ['liverpool', /ลิเวอร์พูล|liverpool/iu], ['manchester united', /แมนยู|แมนเชสเตอร์ ยูไนเต็ด|manchester united|man utd/iu],
-  ['manchester city', /แมนซิตี้|แมนเชสเตอร์ ซิตี้|manchester city|man city/iu],
+  ['liverpool', /ลิเวอร์พูล|liverpool/iu], ['manchester united', /แมนยู|แมนฯ\s*ยู|แมนเชสเตอร์\s*ยูไนเต็ด|manchester united|man utd/iu],
+  ['manchester city', /แมนซิตี้|แมนฯ\s*ซิตี้|แมนเชสเตอร์\s*ซิตี้|manchester city|man city/iu],
   ['tottenham', /สเปอร์ส|ท็อตแนม|tottenham|spurs/iu], ['newcastle', /นิวคาสเซิล|newcastle/iu],
+  ['aston villa', /แอสตัน\s*วิลล?า|aston villa/iu], ['bournemouth', /บอร์นมัธ|bournemouth/iu],
+  ['brentford', /เบรนท์?ฟอร์ด|brentford/iu], ['brighton', /ไบรท์?ตัน|brighton/iu],
+  ['coventry', /โคเวนทรี|coventry/iu], ['crystal palace', /คริสตัล\s*พาเลซ|crystal palace/iu],
+  ['everton', /เอฟเวอร์ตัน|everton/iu], ['fulham', /ฟูแล่?ม|fulham/iu],
+  ['hull', /ฮัลล์|\bhull(?:\s+city)?\b/iu], ['ipswich', /อิปสวิช|ipswich/iu],
+  ['leeds', /ลีดส์|leeds/iu], ['nottingham forest', /น็อตติงแฮม|ฟอเรสต์|nottingham forest|nott'?m forest/iu],
+  ['sunderland', /ซันเดอร์แลนด์|sunderland/iu],
   ['barcelona', /บาร์เซโลนา|บาร์เซโลน่า|barcelona/iu], ['real madrid', /เรอัล มาดริด|real madrid/iu],
   ['bayern', /บาเยิร์น|bayern/iu], ['juventus', /ยูเวนตุส|juventus/iu],
   ['paris saint germain', /ปารีส|เปแอสเช|paris saint germain|psg/iu],

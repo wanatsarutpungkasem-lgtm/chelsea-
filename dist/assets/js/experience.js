@@ -11,7 +11,7 @@
  const toggle=document.createElement('button');
  toggle.type='button';toggle.className='motion-toggle';
  const progress=document.createElement('div');progress.className='scroll-progress';progress.setAttribute('aria-hidden','true');
- document.body.append(progress);(document.querySelector('#more-links')||document.body).append(toggle);
+ document.body.append(progress);(document.querySelector('#more-links')||document.querySelector('.mc-menu > div')||document.body).append(toggle);
  const revealTargets=[...document.querySelectorAll('.page-intro,.section-head,.player.has-photo,.coach-photo-card,.person-card,.squad-card,.gallery-item,.explore-card,.stats,.journal-memory,.journal-panel,.page-pager,.about-portrait,.dream-card')];
  const observer='IntersectionObserver' in window?new IntersectionObserver(records=>{
   for(const record of records)if(record.isIntersecting){record.target.classList.add('is-revealed');observer.unobserve(record.target);}

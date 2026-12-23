@@ -5,7 +5,7 @@
   --club-control-light: #1656a7;
   --club-control-border: #79afea;
 }
-html body :is(button:not(.gallery-open,.nav-chat-button), a.button, input[type="submit"], input[type="reset"], input[type="button"], #om-chat-dialog a.football-more) {
+html body :is(button:not(.gallery-open,.nav-chat-button,.pl-club-btn,.pl-tab-btn,.pl-pos-btn,.pl-panel-close,.pl-player-btn), a.button, input[type="submit"], input[type="reset"], input[type="button"], #om-chat-dialog a.football-more) {
   color: #fff;
   background: linear-gradient(155deg, var(--club-control-light), var(--club-control-blue) 58%, var(--club-control-dark));
   border: 1px solid var(--club-control-border);

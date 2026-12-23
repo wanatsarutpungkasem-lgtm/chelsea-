@@ -9,6 +9,13 @@
     footballLink.textContent='ศูนย์ฟุตบอล';
     panel.insertBefore(footballLink,panel.firstChild);
   }
+  if(panel && !panel.querySelector('[href="journal-local.html"]')) {
+    const localLink=document.createElement('a');
+    localLink.href='journal-local.html';
+    localLink.textContent='สมุดในเครื่อง';
+    const dash=panel.querySelector('[href="dashboard.html"]');
+    if(dash) dash.after(localLink); else panel.append(localLink);
+  }
   const closeDropdown = () => { if(panel) panel.hidden = true; dropdown?.setAttribute('aria-expanded','false'); };
   function closeMenu(){links?.classList.remove('is-open'); menu?.setAttribute('aria-expanded','false');closeDropdown();}
   menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));links?.classList.toggle('is-open',open);if(!open)closeDropdown();});
