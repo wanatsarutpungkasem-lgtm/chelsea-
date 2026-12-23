@@ -66,7 +66,7 @@ test('all HTML pages use editorial theme, header crest + IG link, zero third-par
     assert.match(html, /bot-chelsea\.css/, `${page} missing bot-chelsea.css`);
     assert.match(html, /editorial-theme\.css/, `${page} missing editorial-theme.css`);
     assert.match(html, /assets\/images\/chelsea-crest\.png/, `${page} missing Chelsea header logo`);
-    assert.match(html, /https:\/\/www\.instagram\.com\/ohmwntr\//, `${page} missing Instagram @ohmwntr link`);
+    assert.match(html, /https:\/\/www\.instagram\.com\/ohmwantr\//, `${page} missing Instagram @ohmwantr link`);
     assert.match(html, /assets\/images\/ohm-mark\.svg/, `${page} missing OHM favicon`);
     assert.doesNotMatch(html, /assets\/images\/people\/|assets\/images\/club-crests\//, `${page} still references removed third-party image`);
     assert.doesNotMatch(html, /<\/option\s+value=/, `${page} contains malformed closing option tag`);
